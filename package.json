@@ -1,0 +1,31 @@
+{
+  "name": "magpie-harness-inspector",
+  "version": "0.1.0",
+  "description": "Inspect LLM requests from an agent harness, compare contexts and replay requests through Magpie.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yu-jq/magpie-harness-inspector.git"
+  },
+  "type": "module",
+  "main": "./plugin.js",
+  "private": true,
+  "keywords": [
+    "magpie-plugin",
+    "magpie-page"
+  ],
+  "magpie": {
+    "name": "模型请求检查器",
+    "summary": {
+      "zh": "手动接入目标 Agent，查看发往 LLM 的 HTTP 请求头、正文、工具调用和流式响应，比较上下文并重放请求。",
+      "en": "Inspect HTTP headers, request bodies, tool calls and streaming responses from an agent harness. Compare contexts and replay requests through Magpie."
+    },
+    "page": {
+      "title": "模型请求检查器",
+      "file": "page/start.html",
+      "service": {
+        "port": 34961,
+        "option": "port"
+      }
+    }
+  }
+}

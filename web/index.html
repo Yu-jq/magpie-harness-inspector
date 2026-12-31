@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>模型请求检查器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="endpoint">
+        <strong id="listener">连接中…</strong>
+        <button id="address" title="复制地址，手动填入目标 Agent 的 Base URL" disabled>
+          <code id="base"></code>复制地址
+        </button>
+        <span id="route"></span>
+      </div>
+      <button id="settings" disabled>设置</button>
+      <button id="record" class="primary" disabled>开始录制</button>
+    </header>
+    <div id="warning" hidden></div>
+    <main>
+      <aside>
+        <div class="filters">
+          <div class="line">
+            <strong>请求时间线</strong><span id="count"></span
+            ><button id="clear" class="quiet">清空</button>
+          </div>
+          <input type="search" id="search" placeholder="搜索请求、响应、工具…" aria-label="搜索记录" />
+          <select id="session" aria-label="筛选会话">
+            <option value="*">全部会话</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+        <button id="more" hidden>加载更早的请求</button>
+      </aside>
+      <section id="panel">
+        <div id="blank">
+          <h1>手动接入目标 Agent</h1>
+          <p>仅在需要调试的 Agent 中手动填写 Base URL。<br />开启录制后，从该 Agent 发送一条模型请求。</p>
+          <div class="addresses">
+            <span>OpenAI 兼容</span><button class="mono" id="copyBase" disabled>连接中…</button>
+            <span>Anthropic</span><button class="mono" id="copyRoot" disabled>连接中…</button>
+          </div>
+          <p>点击地址即可复制。只有发往此入口的请求会被转发到 Magpie。</p>
+        </div>
+        <div id="detail" hidden>
+          <div id="head"></div>
+          <nav id="tabs"></nav>
+          <div id="view"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="options">
+      <h2>本机录制设置</h2>
+      <p id="environment"></p>
+      <p>手动将地址填入目标 Agent 的 Base URL。客户端自动追加 /v1/messages 时，使用 Anthropic 地址。</p>
+      <div class="line">
+        <button id="copySettings">复制 OpenAI 地址</button>
+        <button id="copyAnthropic">复制 Anthropic 地址</button>
+      </div>
+      <p>暂停录制后继续转发。要退出调试，请在目标 Agent 中恢复原来的 Base URL。</p>
+      <label for="extra">额外遮盖的字段名，用逗号分隔</label>
+      <input id="extra" placeholder="x-company-key, internal-id" />
+      <p>
+        默认遮盖鉴权和 Cookie
+        等凭据字段。提示词、代码及工具结果可能含有私密文本。新规则从下一次请求生效。
+      </p>
+      <p>每侧正文上限 16 MiB。记录保留约 14 天，按 512 MiB 目标定期清理。重启后需重新开启录制。</p>
+      <div class="line">
+        <button id="cancel">取消</button><button id="save" class="primary">保存设置</button>
+      </div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
